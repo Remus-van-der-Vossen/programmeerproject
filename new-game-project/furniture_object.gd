@@ -10,7 +10,8 @@ var grid_size = 0.1
 func _ready() -> void:
 	print("A")
 	$MeshInstance3D.mesh = mesh
-	$FurnitureHitbox.shape.size = size
+	$CollisionShape3D.shape.size = size
+	$CollisionDetector/CollisionShape3D.shape.size = size - Vector3(0.5, 0, 0.5) * grid_size
 	position = (position - size * 0.5).snapped(Vector3.ONE * grid_size) + size * 0.5
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

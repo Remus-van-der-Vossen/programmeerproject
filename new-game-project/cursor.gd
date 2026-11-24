@@ -26,12 +26,10 @@ func _ready() -> void:
 func _physics_process(_delta):
 	# We create a local variable to store the input direction.
 	handle_movement()
-	
-	can_place = true
-	interacting_objects = $Pivot/Area3D.get_overlapping_bodies()
-	
+
 	if selected_object:
-		if len(interacting_objects) > 1:
+		can_place = true
+		if len(selected_object.get_node("CollisionDetector").get_overlapping_bodies()) > 1:
 			can_place = false
 		
 		handle_rotation()
@@ -147,6 +145,8 @@ func stop_rotating():
 	rotating = false
 
 func handle_selection():
+	interacting_objects = $Pivot/Area3D.get_overlapping_bodies()
+
 	if Input.is_action_just_pressed("select"):
 		if not selected_object:
 			if interacting_objects:

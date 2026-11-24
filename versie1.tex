@@ -1,0 +1,47 @@
+\documentclass[answers, addpoints]{exam} % haal het `answers` weg voor een pdf met alleen de vragen.
+
+\usepackage[english]{babel}
+\usepackage{amsmath, amssymb, amsthm, enumitem}
+\usepackage{mathtools, mathrsfs}
+\usepackage{graphicx}
+\usepackage{parskip}
+
+\newcommand{\NN}{\mathbb{N}} % ℕ
+\newcommand{\ZZ}{\mathbb{Z}} % ℤ
+\newcommand{\QQ}{\mathbb{Q}} % ℚ
+\newcommand{\RR}{\mathbb{R}} % ℝ
+\newcommand{\CC}{\mathbb{C}} % ℂ
+\newcommand{\PP}{\mathbb{P}} % ℙ
+\newcommand{\EE}{\mathbb{E}} % ��
+\DeclareMathOperator{\var}{Var} % Variantie
+\DeclareMathOperator{\cov}{cov} % Covariantie
+\newcommand*\diff{\mathop{}\!\mathrm{d}} %Gebruik als \int f(x) \diff x
+
+\newcommand{\comp}{^\mathsf{c}}
+\newcommand{\inv}{^{-1}}
+
+% Kwestie van smaak:
+\renewcommand{\epsilon}{\varepsilon}
+\renewcommand{\phi}{\varphi}
+
+% Gegevens
+\title{Programmeerproject\\
+      \large Versie 1} % Datum van tentamen
+
+\author{Remus van der Vossen \\ remus.van.der.vossen@uva.nl}
+\date{\today} % Datum van uitwerken
+
+\begin{document}
+
+\maketitle
+
+In versie 1 bestaat een cursor met controller/keyboard inputs, kamers met deuren en ramen, verplaatsbare en draaibare algemene meubel-objecten, waar met het plaatsen rekening wordt gehouden met andere objecten die in de weg staan. Ook is er een primitief scoresysteem voor het bed.
+
+Het lastigste om te intepreteren was het gedrag van de cursor en selecties. Ik had heel lang het probleem dat geselecteerde meubels \'e\'en frame achterliepen op de cursor, en ben ook nog niet helemaal tevreden met hoe de cursor aanvoelt, dus als ik ooit tijd heb wil ik dit nog aanpassen
+
+Ik ben nog niet echt afgeweken van het oorspronkelijke ontwerp, maar als dit ergens gebeurt, dan gaat dit waarschijnlijk in de flow van de levels gebeuren. Ik moet namelijk nog uitzoeken hoe ik de mechanics van het spel het beste can communiceren naar de speler.
+
+Het eerstvolgende waar ik aan ga werken is het uitbreiden van het scoresysteem, en het toevoegen van meer meubels dan alleen een bed, zoals bijvoorbeeld nachtkastjes, ladekasten, en kledingkasten. Hierna wil ik een eerste level gaan ontwerpen.
+
+Het enige fundamentele onderdeel uit mijn projectplan wat nog niet bestaat is de inventory area, maar afhankelijk van hoe ik de levels wil laten werken, is deze mogelijk niet nodig. Hier moet ik ook nog even mee experimenteren.
+\end{document}

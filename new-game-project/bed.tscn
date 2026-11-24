@@ -3,41 +3,83 @@
 [ext_resource type="PackedScene" uid="uid://dlq7q7racwjho" path="res://furniture_object.tscn" id="1_c32mu"]
 [ext_resource type="Script" uid="uid://lksg6nt3gjan" path="res://bed.gd" id="2_2rykw"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_7v0h8"]
-size = Vector3(0.05, 1, 1)
+[sub_resource type="BoxShape3D" id="BoxShape3D_c32mu"]
+margin = 0.001
+size = Vector3(2.1, 0.5, 1.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_x3kbc"]
 size = Vector3(1.4, 1, 0.5)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_2rykw"]
+size = Vector3(0.5, 1, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gtpq8"]
+size = Vector3(3, 1, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7v0h8"]
+size = Vector3(0.05, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tpm37"]
+size = Vector3(0.55, 1, 1)
+
 [node name="Bed" unique_id=601874548 instance=ExtResource("1_c32mu")]
 script = ExtResource("2_2rykw")
 free_space_width = 0.5
+door_detector_width = 3
 
-[node name="HeadboardWallDetector" type="Area3D" parent="." index="2" unique_id=1909285147]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.5, 0)
-collision_layer = 0
+[node name="CollisionShape3D" parent="CollisionDetector" parent_id_path=PackedInt32Array(88298872) index="0" unique_id=1403995559]
+shape = SubResource("BoxShape3D_c32mu")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HeadboardWallDetector" index="0" unique_id=1538199599]
-shape = SubResource("BoxShape3D_7v0h8")
-
-[node name="HeadboardWindowDetector" type="Area3D" parent="." index="3" unique_id=1196603178]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.5, 0)
-collision_layer = 0
-collision_mask = 4
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HeadboardWindowDetector" index="0" unique_id=1677243601]
-shape = SubResource("BoxShape3D_7v0h8")
-
-[node name="FreeSpaceRight" type="Area3D" parent="." index="4" unique_id=22082448]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.5, 1)
-collision_layer = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FreeSpaceRight" index="0" unique_id=1156319521]
-shape = SubResource("BoxShape3D_x3kbc")
-
-[node name="FreeSpaceLeft" type="Area3D" parent="." index="5" unique_id=2059539608]
+[node name="FreeSpaceLeft" type="Area3D" parent="." index="3" unique_id=2059539608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.5, -1)
 collision_layer = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FreeSpaceLeft" index="0" unique_id=742804956]
 shape = SubResource("BoxShape3D_x3kbc")
+
+[node name="FreeSpaceRight" type="Area3D" parent="." index="4" unique_id=22082448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30000007, 0.5, 1)
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FreeSpaceRight" index="0" unique_id=1156319521]
+shape = SubResource("BoxShape3D_x3kbc")
+
+[node name="DoorDetectorLeft" type="Area3D" parent="." index="5" unique_id=808688940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.5, -1)
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorDetectorLeft" index="0" unique_id=2036805968]
+shape = SubResource("BoxShape3D_2rykw")
+
+[node name="DoorDetectorRight" type="Area3D" parent="." index="6" unique_id=524884540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.5, 1)
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorDetectorRight" index="0" unique_id=257769377]
+shape = SubResource("BoxShape3D_2rykw")
+
+[node name="DoorDetectorFront" type="Area3D" parent="." index="7" unique_id=8320103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, 0)
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorDetectorFront" index="0" unique_id=637778347]
+shape = SubResource("BoxShape3D_gtpq8")
+
+[node name="HeadboardWallDetector" type="Area3D" parent="." index="8" unique_id=1909285147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.5, 0)
+collision_layer = 2
+collision_mask = 11
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HeadboardWallDetector" index="0" unique_id=1538199599]
+shape = SubResource("BoxShape3D_7v0h8")
+
+[node name="HeadboardWindowDetector" type="Area3D" parent="." index="9" unique_id=1196603178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0.5, 0)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HeadboardWindowDetector" index="0" unique_id=1677243601]
+shape = SubResource("BoxShape3D_tpm37")

@@ -5,9 +5,20 @@
 [ext_resource type="PackedScene" uid="uid://cj42t2mvg5dmr" path="res://cursor.tscn" id="2_v5vuv"]
 [ext_resource type="PackedScene" uid="uid://vrvvcvbbmn5g" path="res://bed.tscn" id="4_ka7wq"]
 [ext_resource type="ArrayMesh" uid="uid://diuojob2nkpn3" path="res://room_parts/bed_140.obj" id="5_ka7wq"]
+[ext_resource type="Material" uid="uid://p4lc8822o5hd" path="res://wall_material.tres" id="6_x5k2b"]
+[ext_resource type="Material" uid="uid://c25up86ve8gt0" path="res://door_trace.tres" id="7_8cv3p"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7v0h8"]
 size = Vector3(0.1, 2.6, 1.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7v0h8"]
+size = Vector3(0.1, 2, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_04vkm"]
+size = Vector3(0.9, 2, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8cv3p"]
+size = Vector3(0.5, 2, 0.9)
 
 [node name="Room" type="Node3D" unique_id=2079570724]
 script = ExtResource("1_bisa2")
@@ -60,6 +71,49 @@ shadow_opacity = 0.13
 [node name="Cursor" parent="." unique_id=1296002109 instance=ExtResource("2_v5vuv")]
 
 [node name="Bed" parent="." unique_id=601874548 instance=ExtResource("4_ka7wq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5437205, 0, -1.2055871)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20294893, 0, 0.89222836)
 size = Vector3(2.1, 0.5, 1.5)
 mesh = ExtResource("5_ka7wq")
+
+[node name="Door" type="Node3D" parent="." unique_id=81689815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 1, -1.35)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="Door" unique_id=38215179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44999993, 0, -0.44999993)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Door/CSGCombiner3D" unique_id=706385356]
+radius = 0.9
+height = 1.8
+sides = 32
+material = ExtResource("7_8cv3p")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Door/CSGCombiner3D" unique_id=979699357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+operation = 2
+size = Vector3(1, 2, 2)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Door/CSGCombiner3D" unique_id=1209827839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+operation = 2
+size = Vector3(2, 2, 1)
+
+[node name="DoorHinge" type="Node3D" parent="Door" unique_id=1427931108]
+transform = Transform3D(0.17364822, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.17364822, 0.45, 0, -0.45)
+
+[node name="DoorMesh" type="MeshInstance3D" parent="Door/DoorHinge" unique_id=193800479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0, 0.45)
+mesh = SubResource("BoxMesh_7v0h8")
+surface_material_override/0 = ExtResource("6_x5k2b")
+
+[node name="DoorPlacementHitbox" type="StaticBody3D" parent="Door" unique_id=1219586392]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Door/DoorPlacementHitbox" unique_id=1111810548]
+shape = SubResource("BoxShape3D_04vkm")
+
+[node name="DoorEnergyHitbox" type="StaticBody3D" parent="Door" unique_id=281448575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Door/DoorEnergyHitbox" unique_id=1334722842]
+shape = SubResource("BoxShape3D_8cv3p")
