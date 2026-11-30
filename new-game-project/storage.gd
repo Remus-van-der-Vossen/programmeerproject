@@ -11,12 +11,12 @@ func _ready() -> void:
 		$MeshInstance3D.mesh.size = size
 	$CollisionShape3D.shape.size = size
 	$CollisionDetector/CollisionShape3D.shape.size = size - Vector3(0.5, 0, 0.5) * grid_size
-	position = (position - size * 0.5).snapped(Vector3.ONE * grid_size) + size * 0.5
+	snap()
 	$FreeSpace.position.x = size.x - 0.05
 	$FreeSpace/CollisionShape3D.shape.size = Vector3(max(free_space_depth - 0.05, 0), size.y, size.z - 0.05)
 	$FreeSpace/MeshInstance3D.mesh.size = Vector3(free_space_depth, size.y, size.z)
-	storage_size = int(round(size.x * size.y * size.z * 1000))
 	
+	storage_size = int(round(size.x * size.y * size.z * 1000))
 	checks = [
 		{
 			"condition": func (): return not $FreeSpace.get_overlapping_bodies(),

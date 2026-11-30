@@ -18,6 +18,9 @@ var rotating = false
 var interacting_objects = null
 var selection_size = default_size
 
+signal request_score_update
+signal placed_object
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	select(null)
@@ -91,6 +94,8 @@ func move(direction):
 
 func stop_moving():
 	moving = false
+	if selected_object:
+		request_score_update.emit()
 	
 func set_cursor_position(pos):
 	position = pos
@@ -122,8 +127,8 @@ func get_rotation_direction():
 	return rotation_direction
 
 func rotate_selected(rotation_direction):
-	if rotating == false:
-		rotating = true
+	if moving == false:
+		moving = true
 		
 		var tween = create_tween()
 		tween.tween_method(
@@ -132,17 +137,12 @@ func rotate_selected(rotation_direction):
 			$Pivot.rotation_degrees.y + rotation_direction * 90, 
 			rotation_speed
 		)
-		#tween.tween_property(selected_object, "rotation_degrees", Vector3(0, rotation_degrees.y + rotation_direction * 90, 0), 0.1)
-		#tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-		tween.tween_callback(stop_rotating)
+		tween.tween_callback(stop_moving)
 
 func set_cursor_rotation_degrees(rot_degrees):
 	$Pivot.rotation_degrees.y = rot_degrees
 	
 	selected_object.rotation_degrees.y = rot_degrees
-
-func stop_rotating():
-	rotating = false
 
 func handle_selection():
 	interacting_objects = $Pivot/Area3D.get_overlapping_bodies()
@@ -158,6 +158,7 @@ func handle_selection():
 
 func select(object: StaticBody3D):
 	if object:
+		object.snap()
 		selected_object = object
 		position = object.position
 		$Pivot.rotation = object.rotation
@@ -170,13 +171,13 @@ func select(object: StaticBody3D):
 	else:
 		if selected_object:
 			selected_object.get_node("MeshInstance3D").position.y = 0
-			print(selected_object.calculate_score())
 		selected_object = null
 		position = (position - default_size * 0.5).snapped(Vector3.ONE * grid_size) + default_size * 0.5
 		$Pivot.rotation = Vector3.ZERO
 		$Pivot/MeshInstance3D.mesh = default_mesh
 		$Pivot/MeshInstance3D.position.y = 0
 		selection_size = default_size
+		placed_object.emit()
 
 func update_collision_size():
 	$Pivot/Area3D/CollisionShape3D.shape.size = selection_size - Vector3(0.05, 0, 0.05)

@@ -3,10 +3,8 @@
 [ext_resource type="MeshLibrary" uid="uid://b25k65xxw3f18" path="res://room_tiles.tres" id="1_88gup"]
 [ext_resource type="Script" uid="uid://ce0jp85diwib7" path="res://room.gd" id="1_bisa2"]
 [ext_resource type="PackedScene" uid="uid://cj42t2mvg5dmr" path="res://cursor.tscn" id="2_v5vuv"]
-[ext_resource type="PackedScene" uid="uid://vrvvcvbbmn5g" path="res://bed.tscn" id="4_ka7wq"]
-[ext_resource type="ArrayMesh" uid="uid://diuojob2nkpn3" path="res://room_parts/bed_140.obj" id="5_ka7wq"]
+[ext_resource type="Script" uid="uid://c3k133vc5u8kp" path="res://furniture_container.gd" id="6_42v8c"]
 [ext_resource type="Material" uid="uid://p4lc8822o5hd" path="res://wall_material.tres" id="6_x5k2b"]
-[ext_resource type="PackedScene" uid="uid://bpcqiqh2tmarn" path="res://storage.tscn" id="7_01y1d"]
 [ext_resource type="Material" uid="uid://c25up86ve8gt0" path="res://door_trace.tres" id="7_8cv3p"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7v0h8"]
@@ -68,11 +66,6 @@ shadow_opacity = 0.13
 
 [node name="Cursor" parent="." unique_id=1296002109 instance=ExtResource("2_v5vuv")]
 
-[node name="Bed" parent="." unique_id=601874548 instance=ExtResource("4_ka7wq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20294893, 0, 0.89222836)
-size = Vector3(2.1, 0.5, 1.5)
-mesh = ExtResource("5_ka7wq")
-
 [node name="Door" type="Node3D" parent="." unique_id=81689815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 1, -1.35)
 
@@ -110,7 +103,8 @@ collision_mask = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Door/DoorHitbox" unique_id=1111810548]
 shape = SubResource("BoxShape3D_04vkm")
 
-[node name="Storage" parent="." unique_id=540191739 instance=ExtResource("7_01y1d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6592891, 0, -1.1338433)
-free_space_depth = 0.3
-size = Vector3(0.4, 0.4, 0.4)
+[node name="FurnitureContainer" type="Node3D" parent="." unique_id=1087974808]
+script = ExtResource("6_42v8c")
+
+[connection signal="placed_object" from="Cursor" to="FurnitureContainer" method="_on_cursor_placed_object"]
+[connection signal="request_score_update" from="Cursor" to="FurnitureContainer" method="_on_request_score_update"]

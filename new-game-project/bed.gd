@@ -12,7 +12,7 @@ func _ready() -> void:
 		$MeshInstance3D.mesh.size = size
 	$CollisionShape3D.shape.size = size
 	$CollisionDetector/CollisionShape3D.shape.size = size - Vector3(0.5, 0, 0.5) * grid_size
-	position = (position - size * 0.5).snapped(Vector3.ONE * grid_size) + size * 0.5
+	snap()
 	$HeadboardWallDetector/CollisionShape3D.shape.size.z = size.z - 0.05
 	$HeadboardWindowDetector/CollisionShape3D.shape.size.z = size.z - 0.05
 	$FreeSpaceLeft.position.z = -(size.z + free_space_width) / 2
@@ -34,7 +34,7 @@ func _ready() -> void:
 			"message": "Head not against wall"
 		},
 		{
-			"condition": func (): return $HeadboardWindowDetector.get_overlapping_bodies(),
+			"condition": func (): return $HeadboardWindowDetector.get_overlapping_areas(),
 			"value": -200,
 			"message": "Head against window"
 		},
@@ -84,13 +84,3 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
-	
-	#if $DoorDetectorLeft.get_overlapping_bodies() or $DoorDetectorRight.get_overlapping_bodies():
-		#print("Next to a door")
-		#score = score - 50
-	#
-	#if $DoorDetectorFront.get_overlapping_bodies():
-		#print("Death position")
-		#score = score - 100
-	#
-	#return score

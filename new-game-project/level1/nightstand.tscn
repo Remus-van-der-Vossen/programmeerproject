@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://p5sp81qs5w3r"]
+
+[ext_resource type="PackedScene" uid="uid://bpcqiqh2tmarn" path="res://storage.tscn" id="1_wco2a"]
+
+[node name="Storage" unique_id=540191739 instance=ExtResource("1_wco2a")]
+free_space_depth = 0.3
+size = Vector3(0.4, 0.4, 0.4)
