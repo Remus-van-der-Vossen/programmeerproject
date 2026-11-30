@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bpcqiqh2tmarn"]
+
+[ext_resource type="PackedScene" uid="uid://dlq7q7racwjho" path="res://furniture_object.tscn" id="1_ueev3"]
+[ext_resource type="Script" uid="uid://cpoo2buupdg2r" path="res://storage.gd" id="2_lnm35"]
+[ext_resource type="Material" uid="uid://c25up86ve8gt0" path="res://door_trace.tres" id="3_3vq3h"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_8cv3p"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lnm35"]
+margin = 0.001
+size = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ueev3"]
+margin = 0.001
+size = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_01y1d"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_46sqo"]
+material = ExtResource("3_3vq3h")
+
+[node name="Storage" unique_id=540191739 instance=ExtResource("1_ueev3")]
+script = ExtResource("2_lnm35")
+free_space_depth = 0.0
+
+[node name="MeshInstance3D" parent="." index="0" unique_id=1811433012]
+mesh = SubResource("BoxMesh_8cv3p")
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=1290467080]
+shape = SubResource("BoxShape3D_lnm35")
+
+[node name="CollisionShape3D" parent="CollisionDetector" parent_id_path=PackedInt32Array(88298872) index="0" unique_id=1403995559]
+shape = SubResource("BoxShape3D_ueev3")
+
+[node name="FreeSpace" type="Area3D" parent="." index="3" unique_id=2006887422]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FreeSpace" index="0" unique_id=1943877407]
+shape = SubResource("BoxShape3D_01y1d")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FreeSpace" index="1" unique_id=1253068649]
+mesh = SubResource("BoxMesh_46sqo")

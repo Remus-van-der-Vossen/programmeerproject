@@ -159,20 +159,19 @@ func handle_selection():
 func select(object: StaticBody3D):
 	if object:
 		selected_object = object
-		object.position.y = 0.5
 		position = object.position
 		$Pivot.rotation = object.rotation
 		var source_mesh := object.get_node("MeshInstance3D") as MeshInstance3D
+		source_mesh.position.y = 0.5
 		$Pivot/MeshInstance3D.mesh = source_mesh.mesh
-		$Pivot/MeshInstance3D.position.y = 0.1
+		$Pivot/MeshInstance3D.position.y = 0.6
 		selection_size.x = object.size.x
 		selection_size.z = object.size.z
 	else:
 		if selected_object:
-			selected_object.position.y = 0
+			selected_object.get_node("MeshInstance3D").position.y = 0
 			print(selected_object.calculate_score())
 		selected_object = null
-		position.y = 0
 		position = (position - default_size * 0.5).snapped(Vector3.ONE * grid_size) + default_size * 0.5
 		$Pivot.rotation = Vector3.ZERO
 		$Pivot/MeshInstance3D.mesh = default_mesh

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://vrvvcvbbmn5g" path="res://bed.tscn" id="4_ka7wq"]
 [ext_resource type="ArrayMesh" uid="uid://diuojob2nkpn3" path="res://room_parts/bed_140.obj" id="5_ka7wq"]
 [ext_resource type="Material" uid="uid://p4lc8822o5hd" path="res://wall_material.tres" id="6_x5k2b"]
+[ext_resource type="PackedScene" uid="uid://bpcqiqh2tmarn" path="res://storage.tscn" id="7_01y1d"]
 [ext_resource type="Material" uid="uid://c25up86ve8gt0" path="res://door_trace.tres" id="7_8cv3p"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7v0h8"]
@@ -16,9 +17,6 @@ size = Vector3(0.1, 2, 0.9)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_04vkm"]
 size = Vector3(0.9, 2, 0.9)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_8cv3p"]
-size = Vector3(0.5, 2, 0.9)
 
 [node name="Room" type="Node3D" unique_id=2079570724]
 script = ExtResource("1_bisa2")
@@ -105,15 +103,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0, 0.45)
 mesh = SubResource("BoxMesh_7v0h8")
 surface_material_override/0 = ExtResource("6_x5k2b")
 
-[node name="DoorPlacementHitbox" type="StaticBody3D" parent="Door" unique_id=1219586392]
+[node name="DoorHitbox" type="StaticBody3D" parent="Door" unique_id=1219586392]
+collision_layer = 8
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Door/DoorPlacementHitbox" unique_id=1111810548]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Door/DoorHitbox" unique_id=1111810548]
 shape = SubResource("BoxShape3D_04vkm")
 
-[node name="DoorEnergyHitbox" type="StaticBody3D" parent="Door" unique_id=281448575]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, 0)
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Door/DoorEnergyHitbox" unique_id=1334722842]
-shape = SubResource("BoxShape3D_8cv3p")
+[node name="Storage" parent="." unique_id=540191739 instance=ExtResource("7_01y1d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6592891, 0, -1.1338433)
+free_space_depth = 0.3
+size = Vector3(0.4, 0.4, 0.4)
