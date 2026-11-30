@@ -13,7 +13,7 @@ func _ready() -> void:
 			"object_path": "res://level1/bed_140.tscn"
 		},
 		{
-			"condition": func (): return get_node("bed").total_score >= 50,
+			"condition": func (): return get_node("bed").total_score >= -50,
 			"object_name": "nightstand1",
 			"object_path": "res://level1/nightstand.tscn"
 		},
@@ -41,7 +41,6 @@ func _on_request_score_update() -> void:
 func _on_cursor_placed_object() -> void:
 	update_all_scores()
 	process_object_queue()
-	
 	
 func process_object_queue():
 	if object_queue:
