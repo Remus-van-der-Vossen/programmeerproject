@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bs0agmk3p1vyo"]
+
+[ext_resource type="Script" uid="uid://ldbrhea37rhp" path="res://message_container.gd" id="1_tfdr6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mb7s7"]
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_786kq"]
+font_size = 24
+
+[node name="MessageContainer" type="HBoxContainer" unique_id=286344477]
+custom_minimum_size = Vector2(0, 50)
+offset_right = 257.0
+offset_bottom = 50.0
+script = ExtResource("1_tfdr6")
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="." unique_id=1761775600]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+
+[node name="SymbolPanel" type="PanelContainer" parent="AspectRatioContainer" unique_id=1264144862]
+layout_mode = 2
+
+[node name="SymbolLabel" type="Label" parent="AspectRatioContainer/SymbolPanel" unique_id=1366720283]
+layout_mode = 2
+text = "⚠️"
+label_settings = SubResource("LabelSettings_mb7s7")
+horizontal_alignment = 1
+vertical_alignment = 3
+
+[node name="MessagePanel" type="PanelContainer" parent="." unique_id=2115359683]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MessagePanel" unique_id=2134143999]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="MessageLabel" type="Label" parent="MessagePanel/MarginContainer" unique_id=1021575453]
+layout_mode = 2
+text = "Bed"
+label_settings = SubResource("LabelSettings_786kq")

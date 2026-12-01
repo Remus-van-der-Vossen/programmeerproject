@@ -168,6 +168,7 @@ func select(object: StaticBody3D):
 		$Pivot/MeshInstance3D.position.y = 0.6
 		selection_size.x = object.size.x
 		selection_size.z = object.size.z
+		request_score_update.emit()
 	else:
 		if selected_object:
 			selected_object.get_node("MeshInstance3D").position.y = 0
