@@ -29,8 +29,6 @@ func update_score():
 	total_score = 0
 	for message in score_messages:
 		total_score += message["value"]
-		
-	print(total_score, score_messages)
 
 func calculate_score():
 	var out = []

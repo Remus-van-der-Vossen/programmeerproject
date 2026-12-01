@@ -18,11 +18,11 @@ func _ready() -> void:
 	
 	storage_size = int(round(size.x * size.y * size.z * 1000))
 	checks = [
-		#{
-			#"condition": func (): return $FreeSpace.get_overlapping_bodies(),
-			#"value": -storage_size,
-			#"message": "Can't open storage"
-		#},
+		{
+			"condition": func (): return $FreeSpace.get_overlapping_bodies(),
+			"value": 0,
+			"message": "Can't open storage"
+		},
 		{
 			"condition": func (): return not $FreeSpace.get_overlapping_bodies(),
 			"value": storage_size,

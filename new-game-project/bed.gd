@@ -1,6 +1,6 @@
 extends "res://furniture_object.gd"
 
-@export var free_space_width = 0.5
+@export var free_space_width = 0.4
 @export var door_detector_width = 3
 
 # Called when the node enters the scene tree for the first time.
@@ -35,49 +35,49 @@ func _ready() -> void:
 		},
 		{
 			"condition": func (): return $HeadboardWindowDetector.get_overlapping_areas(),
-			"value": -200,
+			"value": -500,
 			"message": "Head against window"
+		},
+		
+		# Door
+		{
+			"condition": func (): return $DoorDetectorLeft.get_overlapping_bodies() if not $NightstandDetectorLeft.get_overlapping_bodies() else false,
+			"value": -200,
+			"message": "Bed next to the door"
+		},
+		{
+			"condition": func (): return $DoorDetectorRight.get_overlapping_bodies() if not $NightstandDetectorRight.get_overlapping_bodies() else false,
+			"value": -200,
+			"message": "Bed next to the door"
+		},
+		{
+			"condition": func (): return $DoorDetectorFront.get_overlapping_bodies(),
+			"value": -500,
+			"message": "Death position, feet pointing towards the door"
 		},
 		
 		# Free space next to bed for one person
 		{
 			"condition": func (): return size.z <= 1 and (not $FreeSpaceLeft.get_overlapping_bodies() or not $FreeSpaceRight.get_overlapping_bodies()),
-			"value": 50,
+			"value": 100,
 			"message": "Side of the bed is free"
 		},
 		
 		# Free space next to bed for two people
 		{
 			"condition": func (): return size.z > 1 and (not $FreeSpaceLeft.get_overlapping_bodies() and $FreeSpaceRight.get_overlapping_bodies()),
-			"value": 20,
+			"value": 40,
 			"message": "Left side of the bed is free"
 		},
 		{
 			"condition": func (): return size.z > 1 and ($FreeSpaceLeft.get_overlapping_bodies() and not $FreeSpaceRight.get_overlapping_bodies()),
-			"value": 20,
+			"value": 40,
 			"message": "Right side of the bed is free"
 		},
 		{
 			"condition": func (): return size.z > 1 and (not $FreeSpaceLeft.get_overlapping_bodies() and not $FreeSpaceRight.get_overlapping_bodies()),
-			"value": 50,
+			"value": 100,
 			"message": "Both sides of the bed are free"
-		},
-		
-		# Door
-		{
-			"condition": func (): return $DoorDetectorLeft.get_overlapping_bodies() if not $NightstandDetectorLeft.get_overlapping_bodies() else false,
-			"value": -100,
-			"message": "Bed next to the door"
-		},
-		{
-			"condition": func (): return $DoorDetectorRight.get_overlapping_bodies() if not $NightstandDetectorRight.get_overlapping_bodies() else false,
-			"value": -100,
-			"message": "Bed next to the door"
-		},
-		{
-			"condition": func (): return $DoorDetectorFront.get_overlapping_bodies(),
-			"value": -200,
-			"message": "Death position, feet pointing towards the door"
 		},
 	]
 

@@ -14,12 +14,12 @@ func _ready() -> void:
 			"object_path": "res://level1/bed_140.tscn"
 		},
 		{
-			"condition": func (): return get_node("bed").total_score >= -50,
+			"condition": func (): return get_node("bed").total_score > -200,
 			"object_name": "nightstand1",
 			"object_path": "res://level1/nightstand.tscn"
 		},
 		{
-			"condition": func (): return get_node("bed").total_score >= 50,
+			"condition": func (): return true,
 			"object_name": "nightstand2",
 			"object_path": "res://level1/nightstand.tscn"
 		},

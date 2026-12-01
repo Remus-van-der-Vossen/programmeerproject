@@ -14,14 +14,18 @@ offset_right = 257.0
 offset_bottom = 50.0
 script = ExtResource("1_tfdr6")
 
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="." unique_id=1761775600]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1498350197]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="MarginContainer" unique_id=1761775600]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 
-[node name="SymbolPanel" type="PanelContainer" parent="AspectRatioContainer" unique_id=1264144862]
+[node name="SymbolPanel" type="PanelContainer" parent="MarginContainer/AspectRatioContainer" unique_id=1264144862]
 layout_mode = 2
 
-[node name="SymbolLabel" type="Label" parent="AspectRatioContainer/SymbolPanel" unique_id=1366720283]
+[node name="SymbolLabel" type="Label" parent="MarginContainer/AspectRatioContainer/SymbolPanel" unique_id=1366720283]
 layout_mode = 2
 text = "⚠️"
 label_settings = SubResource("LabelSettings_mb7s7")

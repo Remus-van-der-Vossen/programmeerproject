@@ -4,5 +4,6 @@
 [ext_resource type="ArrayMesh" uid="uid://diuojob2nkpn3" path="res://room_parts/bed_140.obj" id="2_yknnj"]
 
 [node name="Bed" unique_id=601874548 instance=ExtResource("1_2mt6x")]
+free_space_width = 0.4
 size = Vector3(2.1, 0.5, 1.5)
 mesh = ExtResource("2_yknnj")
