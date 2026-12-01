@@ -1,8 +1,9 @@
 extends Node3D
 
 var total_score = 0
-
 var object_queue = []
+
+signal score_updated
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -34,6 +35,7 @@ func update_all_scores():
 	for item in get_children():
 		item.update_score()
 		total_score += item.total_score
+	score_updated.emit()
 
 func _on_request_score_update() -> void:
 	update_all_scores()

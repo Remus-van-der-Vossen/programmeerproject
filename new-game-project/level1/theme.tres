@@ -1,0 +1,10 @@
+[gd_resource type="Theme" format=3 uid="uid://cxghxwvdxh2r1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04vkm"]
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[resource]
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_04vkm")
