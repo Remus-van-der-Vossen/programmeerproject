@@ -1,17 +1,14 @@
 [gd_scene format=3 uid="uid://bs0agmk3p1vyo"]
 
+[ext_resource type="Theme" uid="uid://cxghxwvdxh2r1" path="res://level1/theme.tres" id="1_0skop"]
 [ext_resource type="Script" uid="uid://ldbrhea37rhp" path="res://message_container.gd" id="1_tfdr6"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_mb7s7"]
-font_size = 24
-
-[sub_resource type="LabelSettings" id="LabelSettings_786kq"]
-font_size = 24
+[ext_resource type="LabelSettings" uid="uid://bysu4odlamcj8" path="res://level1/score_message_label.tres" id="2_yipc0"]
 
 [node name="MessageContainer" type="HBoxContainer" unique_id=286344477]
 custom_minimum_size = Vector2(0, 50)
 offset_right = 257.0
 offset_bottom = 50.0
+theme = ExtResource("1_0skop")
 script = ExtResource("1_tfdr6")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1498350197]
@@ -28,7 +25,7 @@ layout_mode = 2
 [node name="SymbolLabel" type="Label" parent="MarginContainer/AspectRatioContainer/SymbolPanel" unique_id=1366720283]
 layout_mode = 2
 text = "⚠️"
-label_settings = SubResource("LabelSettings_mb7s7")
+label_settings = ExtResource("2_yipc0")
 horizontal_alignment = 1
 vertical_alignment = 3
 
@@ -42,5 +39,5 @@ theme_override_constants/margin_left = 20
 
 [node name="MessageLabel" type="Label" parent="MessagePanel/MarginContainer" unique_id=1021575453]
 layout_mode = 2
-text = "Bed"
-label_settings = SubResource("LabelSettings_786kq")
+text = "Placeholder message"
+label_settings = ExtResource("2_yipc0")

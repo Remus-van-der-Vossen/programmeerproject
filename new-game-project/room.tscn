@@ -125,6 +125,7 @@ far = 22.73
 
 [node name="ScoringListContainer" type="VBoxContainer" parent="." unique_id=314145526 node_paths=PackedStringArray("cursor", "furniture_container")]
 custom_minimum_size = Vector2(840, 0)
+custom_maximum_size = Vector2(840, -1)
 anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0

@@ -4,9 +4,6 @@
 [ext_resource type="Theme" uid="uid://cxghxwvdxh2r1" path="res://level1/theme.tres" id="1_avurl"]
 [ext_resource type="Script" uid="uid://o4jmw8didt48" path="res://object_score_container.gd" id="2_vujhc"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_mb7s7"]
-font_size = 64
-
 [node name="ObjectScoreContainer" type="VBoxContainer" unique_id=1610135242]
 offset_right = 640.0
 offset_bottom = 100.0
@@ -27,7 +24,7 @@ layout_mode = 2
 [node name="SymbolLabel" type="Label" parent="ObjectNameContainer/AspectRatioContainer/SymbolPanel" unique_id=1658062169]
 layout_mode = 2
 text = "⚠️"
-label_settings = SubResource("LabelSettings_mb7s7")
+label_settings = ExtResource("1_6nd46")
 horizontal_alignment = 1
 vertical_alignment = 3
 
@@ -38,11 +35,12 @@ size_flags_horizontal = 3
 [node name="MarginContainer" type="MarginContainer" parent="ObjectNameContainer/NamePanel" unique_id=563116209]
 layout_mode = 2
 theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
 
 [node name="NameLabel" type="Label" parent="ObjectNameContainer/NamePanel/MarginContainer" unique_id=378273164]
 layout_mode = 2
 offset_transform_position = Vector2(20, 0)
-text = "Bed"
+text = "Placeholder object"
 label_settings = ExtResource("1_6nd46")
 
 [node name="MessageList" type="VBoxContainer" parent="." unique_id=2018208164]

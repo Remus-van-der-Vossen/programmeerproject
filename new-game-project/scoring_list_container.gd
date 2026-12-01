@@ -6,7 +6,6 @@ extends VBoxContainer
 var object_score_container_scene = preload("res://object_score_container.tscn")
 var score_message_container_scene = preload("res://message_container.tscn")
 
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
