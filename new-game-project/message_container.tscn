@@ -6,7 +6,7 @@
 
 [node name="MessageContainer" type="HBoxContainer" unique_id=286344477]
 custom_minimum_size = Vector2(0, 50)
-offset_right = 257.0
+offset_right = 420.0
 offset_bottom = 50.0
 theme = ExtResource("1_0skop")
 script = ExtResource("1_tfdr6")

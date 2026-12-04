@@ -8,7 +8,7 @@ margin = 0.001
 size = Vector3(2.1, 0.5, 1.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_x3kbc"]
-size = Vector3(1.4, 1, 0.5)
+size = Vector3(1.2, 1, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_k5lfg"]
 size = Vector3(0.05, 1, 0.1)
@@ -34,7 +34,7 @@ door_detector_width = 3
 shape = SubResource("BoxShape3D_c32mu")
 
 [node name="FreeSpaceLeft" type="Area3D" parent="." index="3" unique_id=2059539608]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.5, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.5, -1)
 collision_layer = 0
 collision_mask = 3
 
@@ -42,7 +42,7 @@ collision_mask = 3
 shape = SubResource("BoxShape3D_x3kbc")
 
 [node name="FreeSpaceRight" type="Area3D" parent="." index="4" unique_id=22082448]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30000007, 0.5, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.5, 1)
 collision_layer = 0
 collision_mask = 3
 
